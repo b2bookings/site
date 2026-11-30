@@ -25,6 +25,13 @@ Refreshing data (what the scheduled routine does): `node tools/portal-encrypt.mj
 
 New client or new password: `PORTAL_PASSWORD='...' node tools/portal-keygen.mjs <client>/keys.json`, then re-encrypt the current data. Passwords can't be recovered from the repo, only replaced.
 
+## Rep earnings portal
+`/earnings/` shows each contractor rep what they've earned: $30 per qualified conversation, plus $30 per hour of dial time from Nov 27, 2026. Each rep has their own password, key file (`earnings/keys/<id>.json`) and encrypted data; `earnings/reps.json` lists the ids only. The password a rep types is tried against each key, so it opens only their own numbers.
+
+- `tools/earnings-build.mjs` turns a rep's Nooks dialer calls plus the Hoplite portal data (qualified conversations) into the rep's earnings JSON. Dial sessions run from first call to the end of the last call; a 20+ minute gap starts a new one.
+- Live data is on the `portal-data` branch at `earnings/<id>.enc.json`; `earnings/data/` is the fallback copy from the last deploy.
+- The "Website portals refresh" routine (created from Claude Code) rebuilds and pushes this, plus the Hoplite portal data, every two hours on weekdays.
+
 ## Hosting on GitHub Pages
 1. Push this repo (contents already at the repo root).
 2. Settings -> Pages -> Source: "Deploy from a branch", branch `main`, folder `/ (root)`.

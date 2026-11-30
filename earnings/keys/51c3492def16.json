@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "publicKey": "BMxYKn90ncV0ATSLoqMIQRR50M8cmHqktaf/ac8Yy466y9OfyCgCZ7nGvg8HhEYPshdwd/Z9efTTasi2GJ3Vykc=",
+  "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 600000,
+    "salt": "nS+33wlu4wCXA6tSb7yYRQ=="
+  },
+  "privateKey": {
+    "iv": "dXWFezamDOkGP1nU",
+    "ct": "7nmIUV1s2adEXLkNnsBmjLMFswMUtYD1O3nBrDd0KqMehk8UhKtBo5eKMlmo5TfTD08gIiZJhWZoW3W9P2py27MKQiAsqrTG0N/iJ9BfIgvn8xLxqpzg0LanzMZtHvJTVXtkZwXQvKV92CM8NGj4T9Mxal+dcYiSkrP233NThj9Xgl7NR472ahER5azcs/AeuxafXrN1lrhiXA=="
+  }
+}

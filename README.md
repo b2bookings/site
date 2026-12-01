@@ -45,7 +45,7 @@ Works the same on Netlify, Vercel, or Cloudflare Pages: drag the folder in, no b
 ## Notes
 - React and Babel load from unpkg.com at runtime, so the site needs internet access.
 - Single page, in-page anchors only (`#method`, `#numbers`, `#proof`, `#book`) with a 64px sticky-nav scroll offset — no server rewrite rules needed.
-- Booking link everywhere: `https://calendar.app.google/guHLMnYJKijZ5JNV8` (link-out button only, no embedded calendar iframe).
+- Booking: every "Book a call" link goes to `/book`, which embeds the Google Calendar appointment page (`https://calendar.app.google/xM8bMzmffmTnHpwY9`). The hero sticker ("Have Chase cold call you") keeps its own calendar link.
 
 ## Original design source
 Design handoff bundles (chat transcripts, editable `.dc.html` source, and design-system files each export was generated from) are preserved for reference:

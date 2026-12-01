@@ -36,7 +36,7 @@ async function loadData() {
   const payEnv = await fetchEnvelope('.payments').catch(() => null);
   D = await decryptData(unb64(session.key), env);
   D.payments = payEnv ? await decryptData(unb64(session.key), payEnv) : [];
-  D.terms = { perHeldMeeting: 100, firstPayday: '2026-12-04', periodDays: 14, lagDays: 5, ...D.terms };
+  D.terms = { perHeldMeeting: 100, firstPayday: '2026-12-04', periodDays: 14, lagDays: 5, paydayMoves: { '2027-01-01': '2026-12-31' }, ...D.terms };
   D.meetingsHeld = D.meetingsHeld || [];
   render();
 }
@@ -91,8 +91,10 @@ function items() {
 // Paycheck k is paid on firstPayday + k*periodDays and covers work through lagDays before payday.
 const addDays = (ds, n) => { const d = new Date(ds + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z')) / 86400000);
-const payday = k => addDays(D.terms.firstPayday, k * D.terms.periodDays);
-const periodEnd = k => addDays(payday(k), -D.terms.lagDays);
+// Scheduled payday; a holiday can move the deposit date (terms.paydayMoves) without moving the period.
+const scheduled = k => addDays(D.terms.firstPayday, k * D.terms.periodDays);
+const payday = k => (D.terms.paydayMoves || {})[scheduled(k)] || scheduled(k);
+const periodEnd = k => addDays(scheduled(k), -D.terms.lagDays);
 const checkFor = ds => { const over = daysBetween(periodEnd(0), ds); return over <= 0 ? 0 : Math.ceil(over / D.terms.periodDays); };
 const nextCheck = () => { const today = todayLocal(); let k = 0; while (payday(k) < today) k++; return k; };
 function sum(list) {
@@ -142,7 +144,8 @@ function renderSchedule(next) {
   const ul = $('#schedule'); ul.textContent = '';
   for (let k = next; k < next + 4; k++) {
     const covers = k === 0 ? `everything through ${longDay(periodEnd(0))}` : `${longDay(addDays(periodEnd(k - 1), 1))} – ${longDay(periodEnd(k))}`;
-    ul.appendChild(el('li', { cls: k === next ? 'next' : '' }, [el('b', { text: longDay(payday(k)) }), el('span', { text: ' pays ' + covers })]));
+    const moved = payday(k) !== scheduled(k) ? ` (moved from ${short(scheduled(k))} for the holiday)` : '';
+    ul.appendChild(el('li', { cls: k === next ? 'next' : '' }, [el('b', { text: longDay(payday(k)) }), el('span', { text: ' pays ' + covers + moved })]));
   }
 }
 function renderChecks(all, next) {

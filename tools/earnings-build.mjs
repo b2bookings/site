@@ -79,6 +79,8 @@ const out = {
     perQualified: Number(a['rate-qualified']), perHour: Number(a['rate-hour']), perHeldMeeting: Number(a['rate-held']),
     hourlyFrom: a['hourly-from'], sessionGapMinutes: Number(a['gap-min']),
     firstPayday: a['first-payday'], periodDays: Number(a['period-days']), lagDays: Number(a['lag-days']),
+    // Holiday moves: scheduled payday -> actual deposit date. The pay period does not change.
+    paydayMoves: { '2027-01-01': '2026-12-31' },
   },
   qualified,
   meetingsHeld,

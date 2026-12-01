@@ -82,10 +82,10 @@ td.money{color:var(--cash);font-weight:700}
 .empty{color:var(--rule-gray);padding:12px 0}
 @media (max-width:560px){#logTable td .small{display:none}}
 .terms{font-size:var(--text-caption);color:var(--rule-gray);max-width:80ch;margin:0}
-tr.check td{background:var(--paper);border-bottom:1px solid var(--ink);padding-top:12px}
-tr.check.next td{background:#E3EEDC}
+tr.paycheck td{background:var(--paper);border-bottom:1px solid var(--ink);padding-top:12px}
+tr.paycheck.next td{background:#E3EEDC}
 .tag{display:inline-block;font-size:var(--text-micro);font-weight:600;letter-spacing:var(--tracking-label);text-transform:uppercase;border-radius:999px;padding:2px 8px;background:var(--ink-08);color:var(--ink)}
-tr.check.next .tag{background:var(--cash);color:#fff}
+tr.paycheck.next .tag{background:var(--cash);color:#fff}
 #checkTable td.n{white-space:nowrap}
 .schedule{display:flex;flex-direction:column;gap:6px}
 .schedule ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}

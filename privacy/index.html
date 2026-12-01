@@ -14,123 +14,179 @@
 <link rel="stylesheet" href="/_ds/b2-bookings-design-system-4e1b02b7-c4a7-4a19-845f-3e44248a64b9/tokens/spacing.css">
 <style>
   *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:var(--text-body);line-height:var(--leading-body);-webkit-font-smoothing:antialiased}
   .bar{border-bottom:1px solid var(--rule-40)}
-  .bar a{display:block;max-width:760px;margin:0 auto;padding:18px 20px;font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:-.015em;color:var(--ink);text-decoration:none}
-  main{max-width:760px;margin:0 auto;padding:48px 20px 96px}
-  h1,h2{font-family:var(--font-display);font-weight:600;letter-spacing:var(--tracking-heading);line-height:var(--leading-heading);text-wrap:balance}
+  .bar a{display:block;max-width:800px;margin:0 auto;padding:18px 20px;font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:-.015em;color:var(--ink);text-decoration:none}
+  main{max-width:800px;margin:0 auto;padding:48px 20px 96px}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:var(--tracking-heading);line-height:var(--leading-heading);text-wrap:balance}
   h1{font-size:clamp(2rem,5vw,var(--text-h1));margin:0 0 8px}
-  h2{font-size:var(--text-h3);margin:40px 0 8px}
-  h3{font-size:var(--text-body);margin:20px 0 4px}
-  p,li{max-width:68ch}
+  h2{font-size:var(--text-h2);margin:48px 0 8px;padding-top:24px;border-top:2px solid var(--ink)}
+  h3{font-family:var(--font-sans);font-size:var(--text-body);margin:28px 0 4px}
+  p,li{max-width:70ch}
   p{margin:0 0 12px}
   ul{margin:0 0 12px;padding-left:22px}
   li{margin-bottom:6px}
+  .lead{font-weight:600}
   .meta{color:var(--rule-gray);font-size:var(--text-body-sm);margin-bottom:32px}
   a{color:var(--ledger-green)}
   a:hover{color:var(--signal-deep)}
-  table{border-collapse:collapse;width:100%;font-size:var(--text-body-sm);margin:8px 0 16px}
-  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule-40)}
-  th{border-bottom:1px solid var(--ink);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:var(--tracking-label);color:var(--rule-gray)}
-  .scroll{overflow-x:auto}
+  .box{background:var(--paper-deep);border-radius:4px;padding:18px 22px;margin:20px 0}
+  .box h2,.box h3{margin-top:0;border:0;padding:0}
+  .toc ol{margin:0;padding-left:22px}
+  .toc li{margin-bottom:4px}
+  dl{margin:0}
+  dt{font-weight:600;margin-top:10px}
+  dd{margin:2px 0 0}
 </style>
 </head>
 <body>
 <header class="bar"><a href="/">B2 Bookings</a></header>
 <main>
 <h1>Privacy Policy</h1>
-<p class="meta">Effective November 30, 2026 · Last updated November 30, 2026</p>
+<p class="meta">Effective November 30, 2026 · Last updated December 1, 2026</p>
 
-<p>B2 Bookings ("B2 Bookings", "we", "us") runs outbound sales development programs for business-to-business companies. This policy explains what personal information we collect, how we use and share it, and the choices and rights you have. It covers our website at b2bookings.com, our advertising (including on LinkedIn), the forms you submit to us (including LinkedIn Lead Gen Forms), and our sales and outreach activity.</p>
+<section class="box" aria-labelledby="matters">
+  <h2 id="matters">Your privacy matters</h2>
+  <p>B2 Bookings LLC runs outbound sales development programs for business-to-business companies. We want you to understand what personal data we collect, why we collect it, who we share it with and the choices you have.</p>
+  <p>This policy applies when you visit our website, see or respond to our ads (including on LinkedIn), submit a form (including a LinkedIn Lead Gen Form), book a meeting with us, or are contacted by us, either for ourselves or on behalf of one of our clients.</p>
+</section>
 
-<h2>1. Information we collect</h2>
-<h3>Information you give us</h3>
+<section class="box" aria-labelledby="keyterms">
+  <h3 id="keyterms">Key terms</h3>
+  <dl>
+    <dt>Services</dt><dd>Our website, ads, forms, meeting booking and our sales development work for ourselves and our clients.</dd>
+    <dt>Clients</dt><dd>Companies that hire us to contact potential customers for them.</dd>
+    <dt>Service providers</dt><dd>Companies that process data for us under contract, such as hosting, calling, email and CRM tools.</dd>
+    <dt>Lead form</dt><dd>A form attached to an ad, such as a LinkedIn Lead Gen Form, that you can submit without leaving the ad platform.</dd>
+  </dl>
+  <p style="margin-top:12px"><strong>Your choices:</strong> you can opt out of our emails and calls at any time, control ad tracking (section 4.4) and ask us to access, correct or delete your data (section 4.2).</p>
+</section>
+
+<nav class="box toc" aria-label="Contents">
+  <h3>Table of contents</h3>
+  <ol>
+    <li><a href="#intro">Introduction</a></li>
+    <li><a href="#collect">Data We Collect</a></li>
+    <li><a href="#use">How We Use Your Data</a></li>
+    <li><a href="#share">How We Share Information</a></li>
+    <li><a href="#choices">Your Choices and Obligations</a></li>
+    <li><a href="#other">Other Important Information</a></li>
+  </ol>
+</nav>
+
+<h2 id="intro">Introduction</h2>
+<p class="lead">This policy explains how B2 Bookings handles personal data across our Services.</p>
+<h3>Services</h3>
+<p>This policy covers b2bookings.com and its pages, our ads on LinkedIn and other platforms, lead forms, our meeting booking pages, and the emails and calls we make for ourselves and for our clients.</p>
+<h3>Data controller</h3>
+<p>B2 Bookings LLC, based in the United States, is responsible for personal data collected through our website, ads, lead forms and our own outreach. When we contact you on behalf of a client, we process your data for that client under our agreement with them.</p>
+<h3>Changes</h3>
+<p>We may update this policy. We will post the updated version here and change the "Last updated" date. If a change is material, we will take reasonable steps to let you know before it takes effect.</p>
+
+<h2 id="collect">1. Data We Collect</h2>
+<h3>1.1 Data you provide to us</h3>
+<p class="lead">You give us data when you fill out a form, book a meeting or talk to us.</p>
 <ul>
-  <li><strong>Forms and lead forms.</strong> When you submit a form on our site or a LinkedIn Lead Gen Form attached to one of our ads, we receive what the form asks for, typically your name, email address, phone number, company, job title, company size, country, and any answers or message you add. LinkedIn may pre-fill these fields from your LinkedIn profile; you can edit them before you submit.</li>
-  <li><strong>Booking a meeting.</strong> When you book time with us, we receive your name, email address, the time you chose and anything you add to the booking.</li>
-  <li><strong>Communications.</strong> When you email, call or message us, we keep the content of those communications. Calls may be recorded and transcribed where the law allows; we tell you when a call is recorded where that is required.</li>
+  <li><strong>Lead forms and website forms:</strong> whatever the form asks for, typically your name, email, phone number, company, job title, company size, country and any answers or message you add. LinkedIn may pre-fill these fields from your LinkedIn profile; you can edit them before you submit.</li>
+  <li><strong>Meeting booking:</strong> your name, email, the time you choose and anything you add to the booking.</li>
+  <li><strong>Communications:</strong> the content of emails, messages and calls with us.</li>
 </ul>
-<h3>Information collected automatically</h3>
+<h3>1.2 Data from others</h3>
+<p class="lead">We receive professional contact data from ad platforms, data providers and public sources.</p>
 <ul>
-  <li><strong>Device and usage data.</strong> When you visit our site, our hosting provider and analytics tools collect technical information such as IP address, browser type, device type, pages viewed, referring page and the date and time of your visit.</li>
-  <li><strong>Cookies and advertising tags.</strong> We may use cookies and similar technologies, including the LinkedIn Insight Tag, to measure how our ads perform, understand which pages are visited, and show relevant ads to people who have visited our site. See section 5.</li>
+  <li><strong>LinkedIn and other ad platforms:</strong> your lead form submission, and aggregated campaign reports (impressions, clicks, conversions and audience characteristics such as job function or industry) that do not identify you.</li>
+  <li><strong>Business data providers and public sources:</strong> professional contact information (name, job title, employer, business email, business phone and professional profile URL) used for business-to-business outreach.</li>
+  <li><strong>Our clients:</strong> account and contact lists they ask us to reach.</li>
 </ul>
-<h3>Information from other sources</h3>
+<h3>1.3 Use of our website</h3>
+<p class="lead">We log basic information when you visit our site.</p>
+<p>Our hosting provider and analytics tools record IP address, browser and device type, pages viewed, referring page and the date and time of your visit.</p>
+<h3>1.4 Cookies and similar technologies</h3>
+<p class="lead">We may use cookies and ad tags, including the LinkedIn Insight Tag, to measure and improve our ads.</p>
+<p>The LinkedIn Insight Tag may set a cookie in your browser and send LinkedIn the page URL, referrer, IP address, device and browser characteristics and a timestamp. LinkedIn uses this to report to us, in aggregate, how people who saw our ads used our site, and to let us show ads to people who visited our site. We do not receive your identity from the Insight Tag. See section 4.4 for your choices.</p>
+<h3>1.5 Calls and recordings</h3>
+<p class="lead">Our sales calls may be recorded and transcribed.</p>
+<p>Where the law allows, we record and transcribe calls for quality, training and to report results to clients. We tell you a call is recorded where that is required.</p>
+<h3>1.6 Sensitive data</h3>
+<p class="lead">We do not ask for sensitive data.</p>
+<p>We do not ask for or knowingly collect sensitive personal data such as health, financial account, government ID or precise location data through our ads, forms or website.</p>
+
+<h2 id="use">2. How We Use Your Data</h2>
+<h3>2.1 Responding to you</h3>
+<p class="lead">We use what you send us to reply and to set up the meeting you asked for.</p>
+<p>We respond to lead form submissions and inquiries, contact you about the services you asked about, and schedule and hold meetings.</p>
+<h3>2.2 Sales outreach</h3>
+<p class="lead">We contact professionals whose role is relevant to what we or our clients offer.</p>
+<p>We run business-to-business outreach by email and phone, for ourselves and on behalf of clients, and record the outcome of each conversation.</p>
+<h3>2.3 Advertising</h3>
+<p class="lead">We use ad platform data to measure our ads and reach relevant audiences.</p>
+<p>We measure conversions from LinkedIn ads and may build audiences of people who visited our site, using the LinkedIn Insight Tag and aggregated reports.</p>
+<h3>2.4 Improving our Services</h3>
+<p class="lead">We use aggregated data to understand what works.</p>
+<p>We analyze website use, campaign results and call outcomes, generally in aggregate, to improve our messaging, targeting and service.</p>
+<h3>2.5 Security, legal and compliance</h3>
+<p class="lead">We use data to protect our Services and meet legal obligations.</p>
+<p>This includes keeping systems secure, preventing fraud and abuse, keeping records, and honoring opt-out and do-not-contact requests.</p>
+<p>We use data from LinkedIn Lead Gen Forms only for the purposes in this policy, and we do not sell it.</p>
+
+<h2 id="share">3. How We Share Information</h2>
+<p class="lead">We do not sell your personal data. We share it only as described below.</p>
+<h3>3.1 Service providers</h3>
+<p>Companies that process data for us under contract: website hosting, CRM and sales engagement platforms, calling and call-recording tools, email, calendar and scheduling, document storage and analytics. They may use the data only to provide services to us.</p>
+<h3>3.2 LinkedIn and other ad platforms</h3>
+<p>LinkedIn receives data through the LinkedIn Insight Tag and lead forms to deliver, measure and report on our ads. LinkedIn's handling of your data is described in the <a href="https://www.linkedin.com/legal/privacy-policy" rel="noopener">LinkedIn Privacy Policy</a>.</p>
+<h3>3.3 Our clients</h3>
+<p>When we contact you as part of a program we run for a client, we share the outcome of the conversation with that client, for example a meeting you agreed to, your interest, a referral you gave, or a request not to be contacted.</p>
+<h3>3.4 Legal disclosures</h3>
+<p>We may disclose data when required by law or legal process, or to protect the rights, property or safety of B2 Bookings, our clients or others.</p>
+<h3>3.5 Change in control or sale</h3>
+<p>If B2 Bookings is involved in a merger, acquisition or sale of assets, your data may be transferred as part of that transaction, subject to this policy.</p>
+
+<h2 id="choices">4. Your Choices and Obligations</h2>
+<h3>4.1 Data retention</h3>
+<p class="lead">We keep data only as long as we need it.</p>
+<p>Lead and prospect records are generally kept for up to three years after our last interaction with you, call recordings and transcripts for up to two years, and client records for the length of the engagement plus any period the law requires. Do-not-contact records are kept as long as needed to honor them. We then delete or anonymize the data.</p>
+<h3>4.2 Rights to access and control your personal data</h3>
+<p class="lead">Depending on where you live, you can ask us to access, correct, delete or limit use of your data.</p>
 <ul>
-  <li><strong>LinkedIn.</strong> Lead form submissions and aggregated, non-identifying campaign reports (for example impressions, clicks and conversions, and the job functions or industries of people who saw an ad).</li>
-  <li><strong>Business contact data.</strong> To run outreach for ourselves and for our clients, we obtain professional contact information (name, job title, employer, business email, business phone number and professional profile URL) from business data providers and publicly available sources such as company websites and professional networks.</li>
+  <li>Know what personal data we hold about you and get a copy of it, in a portable format.</li>
+  <li>Correct inaccurate data.</li>
+  <li>Delete your data.</li>
+  <li>Object to or restrict our use of it, including for direct marketing.</li>
+  <li>Opt out of targeted advertising and of any "sale" or "sharing" of personal data as defined by US state laws.</li>
+  <li>Withdraw consent where we rely on it.</li>
 </ul>
-<p>We do not ask for or knowingly collect sensitive personal information (such as health, financial account, government ID or precise location data) through our ads, forms or website.</p>
-
-<h2>2. How we use information</h2>
-<ul>
-  <li>To respond to your inquiries and lead form submissions, and to contact you about the services you asked about.</li>
-  <li>To schedule and hold meetings, and to provide our services to clients.</li>
-  <li>To run business-to-business sales outreach, by email and phone, to people whose role is relevant to the services we or our clients offer.</li>
-  <li>To measure and improve our advertising, website and services, including measuring conversions from LinkedIn ads and building audiences for our own ads.</li>
-  <li>To keep records, keep our systems secure, prevent fraud and abuse, and comply with legal obligations, including honoring opt-out and do-not-contact requests.</li>
-</ul>
-<p>We do not use the information we receive from LinkedIn Lead Gen Forms for any purpose other than the ones described in this policy, and we do not sell it.</p>
-
-<h2>3. Legal bases (EEA, UK and Switzerland)</h2>
-<p>If you are in the European Economic Area, the United Kingdom or Switzerland, we process your personal information on these bases: <strong>consent</strong> (for example, when you submit a lead form or accept non-essential cookies); <strong>performance of a contract</strong> or steps before entering one (for example, scheduling a meeting you requested); <strong>legitimate interests</strong> (business-to-business marketing and outreach to professionals in relevant roles, improving our services, and security), which we balance against your rights; and <strong>legal obligation</strong>. Where we rely on consent, you can withdraw it at any time.</p>
-
-<h2>4. How we share information</h2>
-<p>We do not sell your personal information. We share it only as follows:</p>
-<ul>
-  <li><strong>Service providers</strong> that process data on our behalf under contract, such as website hosting, CRM and sales engagement platforms, calling and call-recording tools, email, calendar and scheduling, document storage, and analytics.</li>
-  <li><strong>LinkedIn</strong>, which receives data through the LinkedIn Insight Tag and lead forms to deliver, measure and report on our ads. LinkedIn's handling of your data is described in the <a href="https://www.linkedin.com/legal/privacy-policy" rel="noopener">LinkedIn Privacy Policy</a>.</li>
-  <li><strong>Our clients</strong>, when we contact you as part of an outreach program we run for them: we share the outcome of the conversation (for example, a meeting you agreed to, your interest or a request not to be contacted) with that client.</li>
-  <li><strong>Legal and safety</strong>: when required by law or legal process, or to protect the rights, property or safety of B2 Bookings, our clients or others.</li>
-  <li><strong>Business transfers</strong>: in connection with a merger, acquisition or sale of assets, subject to this policy.</li>
-</ul>
-
-<h2>5. Cookies, the LinkedIn Insight Tag and advertising choices</h2>
-<p>The LinkedIn Insight Tag is a small piece of code that may run on our website. It lets LinkedIn report to us, in aggregate, how people who saw our ads interacted with our site, and lets us show ads on LinkedIn to people who visited our site. LinkedIn may use a cookie in your browser and the data it collects (such as the page URL, referrer, IP address, device and browser characteristics and timestamp) for these purposes. We receive only aggregated reports, not your identity, from the Insight Tag.</p>
-<p>Your choices:</p>
+<p>To make a request, contact us (section 5.5). We respond within the time the law requires (generally 30 to 45 days), may need to verify your identity, and will not discriminate against you for exercising your rights. You may use an authorized agent where the law allows. If you are in the EEA, UK or Switzerland, you may also complain to your local data protection authority.</p>
+<h3>4.3 Marketing emails and calls</h3>
+<p class="lead">You can stop our outreach at any time.</p>
+<p>Use the unsubscribe link in any email, reply asking us to stop, or tell us on a call. We add you to our do-not-contact list and honor it across our own outreach and the outreach we run for clients. We do not send marketing text messages.</p>
+<h3>4.4 Advertising choices</h3>
+<p class="lead">You control ad tracking.</p>
 <ul>
   <li>Opt out of LinkedIn ads based on your activity off LinkedIn in your <a href="https://www.linkedin.com/psettings/advertising" rel="noopener">LinkedIn advertising settings</a>.</li>
-  <li>Block or delete cookies in your browser settings. Our site will still work.</li>
-  <li>Use the opt-out tools of the <a href="https://optout.aboutads.info/" rel="noopener">Digital Advertising Alliance</a> or, in Europe, <a href="https://www.youronlinechoices.eu/" rel="noopener">Your Online Choices</a>.</li>
+  <li>Block or delete cookies in your browser. Our site still works.</li>
+  <li>Use the <a href="https://optout.aboutads.info/" rel="noopener">Digital Advertising Alliance</a> opt-out or, in Europe, <a href="https://www.youronlinechoices.eu/" rel="noopener">Your Online Choices</a>.</li>
   <li>We honor the <a href="https://globalprivacycontrol.org/" rel="noopener">Global Privacy Control</a> signal as an opt-out of targeted advertising where the law requires it.</li>
 </ul>
+<h3>4.5 California residents</h3>
+<p>In the last 12 months we collected identifiers and contact details, professional or employment information, internet or electronic network activity, audio recordings of calls, and inferences about business interests, from the sources and for the purposes above, and disclosed them to the recipients in section 3. We do not sell personal data. Our use of the LinkedIn Insight Tag for ads may count as "sharing" for cross-context behavioral advertising; you can opt out as described in section 4.4 or by contacting us. We do not use or disclose sensitive personal data, and we do not knowingly sell or share data of anyone under 16.</p>
 
-<h2>6. Marketing communications</h2>
-<p>You can opt out of our emails at any time using the unsubscribe link in any message, or by replying to ask us to stop. On a call, tell us you do not want to be contacted again. We will add you to our do-not-contact list and honor it across our own outreach and the outreach we run for clients. We do not send marketing text messages.</p>
-
-<h2>7. How long we keep information</h2>
-<p>We keep personal information for as long as we need it for the purposes above. Lead and prospect records are generally kept for up to three years from our last interaction with you, call recordings and transcripts for up to two years, and client records for the length of the engagement plus any period the law requires. We keep do-not-contact records for as long as needed to honor them. We then delete or anonymize the information.</p>
-
-<h2>8. Your rights</h2>
-<p>Depending on where you live, you may have the right to:</p>
-<ul>
-  <li>know what personal information we hold about you and get a copy of it;</li>
-  <li>correct inaccurate information;</li>
-  <li>delete your information;</li>
-  <li>object to or restrict our use of it, including for direct marketing;</li>
-  <li>opt out of targeted advertising and of any "sale" or "sharing" of personal information as those terms are defined by US state laws;</li>
-  <li>receive your information in a portable format; and</li>
-  <li>withdraw consent where we rely on it.</li>
-</ul>
-<p>To make a request, contact us using the details below. We will respond within the time the law requires (generally 30 to 45 days), may need to verify your identity, and will not discriminate against you for exercising your rights. You may use an authorized agent where the law allows. If you are in the EEA, UK or Switzerland, you may also complain to your local data protection authority.</p>
-
-<h3>California residents</h3>
-<p>In the last 12 months we collected the categories of personal information described in section 1: identifiers and contact details, professional or employment information, internet or other electronic network activity, audio recordings of calls, and inferences about business interests. We collected them from the sources and for the purposes described above and disclosed them to the categories of recipients in section 4. We do not sell personal information. Our use of the LinkedIn Insight Tag for ads may be considered "sharing" for cross-context behavioral advertising; you can opt out as described in section 5 or by contacting us. We do not use or disclose sensitive personal information, and we do not knowingly sell or share the personal information of anyone under 16.</p>
-
-<h2>9. International transfers</h2>
-<p>We are based in the United States and our service providers may process data in the United States and other countries. Where we transfer personal information from the EEA, UK or Switzerland, we rely on appropriate safeguards such as the European Commission's Standard Contractual Clauses.</p>
-
-<h2>10. Security</h2>
-<p>We use reasonable administrative, technical and organizational measures to protect personal information, including access controls and encryption in transit. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
-
-<h2>11. Children</h2>
-<p>Our services are for businesses and are not directed to children. We do not knowingly collect personal information from anyone under 16. If you believe we have, contact us and we will delete it.</p>
-
-<h2>12. Changes to this policy</h2>
-<p>We may update this policy from time to time. We will post the updated version on this page and change the "Last updated" date. If the changes are material, we will take reasonable steps to let you know.</p>
-
-<h2>13. Contact us</h2>
-<p>For privacy questions or requests, email <a href="mailto:privacy@b2bookings.com">privacy@b2bookings.com</a> with the subject line "Privacy request".</p>
+<h2 id="other">5. Other Important Information</h2>
+<h3>5.1 Security</h3>
+<p class="lead">We protect your data with reasonable safeguards.</p>
+<p>We use administrative, technical and organizational measures, including access controls and encryption in transit. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
+<h3>5.2 Cross-border data transfers</h3>
+<p class="lead">We process data in the United States.</p>
+<p>Our service providers may process data in the United States and other countries. When we transfer personal data from the EEA, UK or Switzerland, we rely on appropriate safeguards such as the European Commission's Standard Contractual Clauses.</p>
+<h3>5.3 Lawful bases for processing</h3>
+<p class="lead">In the EEA, UK and Switzerland we process data only where the law allows.</p>
+<p>We rely on consent (for example, when you submit a lead form or accept non-essential cookies), performance of a contract or steps before entering one (such as scheduling a meeting you asked for), legitimate interests (business-to-business marketing and outreach to professionals in relevant roles, improving our Services and security), which we balance against your rights, and legal obligations. Where we rely on consent, you can withdraw it at any time.</p>
+<h3>5.4 Children</h3>
+<p>Our Services are for businesses and are not directed to children. We do not knowingly collect personal data from anyone under 16. If you believe we have, contact us and we will delete it.</p>
+<h3>5.5 Contact information</h3>
+<p class="lead">Questions or requests go to our privacy contact.</p>
+<p>Email <a href="mailto:privacy@b2bookings.com">privacy@b2bookings.com</a> with the subject line "Privacy request".</p>
 </main>
 </body>
 </html>

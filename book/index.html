@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a call · B2 Bookings</title>
+<meta name="description" content="Outsourced BDR teams for B2B SaaS. $5M in pipeline for one client, $400K closed-won in 5 months for another. Book a 30-minute call.">
+<meta property="og:title" content="Book a call with B2 Bookings">
+<meta property="og:description" content="Outsourced BDR teams for B2B SaaS. See the results, then pick a time.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/_ds/b2-bookings-design-system-4e1b02b7-c4a7-4a19-845f-3e44248a64b9/tokens/fonts.css">
+<link rel="stylesheet" href="/_ds/b2-bookings-design-system-4e1b02b7-c4a7-4a19-845f-3e44248a64b9/tokens/colors.css">
+<link rel="stylesheet" href="/_ds/b2-bookings-design-system-4e1b02b7-c4a7-4a19-845f-3e44248a64b9/tokens/typography.css">
+<link rel="stylesheet" href="/_ds/b2-bookings-design-system-4e1b02b7-c4a7-4a19-845f-3e44248a64b9/tokens/spacing.css">
+<link rel="stylesheet" href="/_ds/b2-bookings-design-system-4e1b02b7-c4a7-4a19-845f-3e44248a64b9/tokens/borders.css">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:var(--text-body);line-height:var(--leading-body);-webkit-font-smoothing:antialiased}
+  a{color:var(--ink)}
+  a:hover{color:var(--signal-deep)}
+  .wrap{max-width:var(--content-max);margin:0 auto;padding:0 20px}
+  .bar{border-bottom:1px solid var(--rule-40)}
+  .bar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+  .wordmark{font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:-.015em;text-decoration:none}
+  .label{font-size:var(--text-micro);font-weight:600;letter-spacing:var(--tracking-label-wide);text-transform:uppercase;color:var(--rule-gray)}
+  h1,h2{font-family:var(--font-display);font-weight:600;letter-spacing:var(--tracking-heading);line-height:var(--leading-heading);margin:0;text-wrap:balance}
+  h1{font-size:clamp(2.25rem,4.6vw,3.25rem);line-height:1.05;letter-spacing:-.02em}
+  h2{font-size:var(--text-h2)}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;padding-top:56px;padding-bottom:64px;align-items:start}
+  @media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:36px}}
+  .pitch{display:flex;flex-direction:column;gap:20px}
+  .lede{font-size:var(--text-body-lg);max-width:46ch;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:8px}
+  .stat{padding:16px 14px 4px 0}
+  .stat + .stat{padding-left:14px;border-left:1px solid var(--rule-40)}
+  .stat b{display:block;font-size:var(--text-stat-sm);font-weight:600;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums lining-nums}
+  .stat.lead b{color:var(--signal)}
+  .stat span{font-size:var(--text-caption);color:var(--rule-gray)}
+  ul.how{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:var(--text-body-sm)}
+  ul.how li{padding-left:22px;position:relative}
+  ul.how li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--ledger-green)}
+  .cal{background:#fff;border:1px solid var(--rule-40);border-radius:var(--radius-md);overflow:hidden}
+  .cal iframe{display:block;width:100%;height:760px;border:0}
+  @media (max-width:900px){.cal iframe{height:1050px}}
+  .cal-alt{font-size:var(--text-caption);color:var(--rule-gray);margin:10px 0 0}
+  .results{border-top:1px solid var(--rule-40);padding-top:56px;padding-bottom:72px}
+  .results header{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+  .card{background:var(--paper-deep);border-radius:var(--radius-md);padding:22px;display:flex;flex-direction:column;gap:6px}
+  .card .v{font-size:var(--text-stat);font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--ledger-green);font-variant-numeric:tabular-nums lining-nums}
+  .card .u{font-size:var(--text-micro);font-weight:600;letter-spacing:var(--tracking-label);text-transform:uppercase}
+  .card .who{font-weight:600;margin-top:8px}
+  .card .d{font-size:var(--text-body-sm);margin:0}
+  .card .t{font-size:var(--text-caption);color:var(--rule-gray)}
+  .quote{margin:32px 0 0;padding:20px 24px;border-left:2px solid var(--ink);font-family:var(--font-display);font-size:var(--text-h3);line-height:1.35;max-width:60ch}
+  .quote cite{display:block;margin-top:8px;font-family:var(--font-sans);font-style:normal;font-size:var(--text-caption);color:var(--rule-gray)}
+  footer{border-top:1px solid var(--rule-40)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;padding-bottom:32px;font-size:var(--text-caption);color:var(--rule-gray)}
+  footer a{color:var(--rule-gray)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="wordmark" href="/">B2 Bookings</a>
+  <a href="#book" style="font-size:var(--text-body-sm);font-weight:600">Pick a time</a>
+</div></header>
+
+<main>
+  <section class="wrap hero">
+    <div class="pitch">
+      <span class="label">Outsourced BDR team · Live in 3 weeks</span>
+      <h1>Book a call. See what a booked calendar looks like.</h1>
+      <p class="lede">We build and run your outbound team: list, reps, calling and meetings booked straight onto your AEs' calendars. Here's what that's done for clients.</p>
+      <div class="stats">
+        <div class="stat lead"><b>$400K</b><span>Closed-won revenue in 5 months · Marketing SaaS</span></div>
+        <div class="stat"><b>$5M</b><span>Pipeline in 9 months · Cybersecurity</span></div>
+        <div class="stat"><b>150+</b><span>Meetings booked for one client</span></div>
+      </div>
+      <ul class="how">
+        <li>30 minutes with Chase Cochran, founder</li>
+        <li>We'll look at your ICP, your numbers and whether outbound fits</li>
+        <li>You leave with a plan, whether or not you work with us</li>
+      </ul>
+    </div>
+    <div id="book">
+      <div class="cal">
+        <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2__JOHnBm2drClqfNWMZiZ_tnMXZH168qZDsrtA9IWd9r6nnL7OgYK48rqz0wxUb5kb--3AxEH?gv=true" title="Book a call with B2 Bookings" loading="lazy"></iframe>
+      </div>
+      <p class="cal-alt">Calendar not loading? <a href="https://calendar.app.google/xM8bMzmffmTnHpwY9" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap results">
+    <header>
+      <span class="label">Results</span>
+      <h2>What our BDR teams have produced</h2>
+    </header>
+    <div class="grid">
+      <article class="card"><span class="v">$5M</span><span class="u">Pipeline</span><span class="who">WhoIsXML &amp; Attaxion · Cybersecurity</span><p class="d">150 booked meetings, 100+ demos.</p><span class="t">9 months</span></article>
+      <article class="card"><span class="v">$2M</span><span class="u">Pipeline</span><span class="who">Micro Estimating Systems · B2B SaaS</span><p class="d">64 demos, 22 discovery calls, 58 proposals.</p><span class="t">4 months</span></article>
+      <article class="card"><span class="v">$1M+</span><span class="u">Pipeline</span><span class="who">StartProto · Machinery</span><p class="d">10–12 meetings a month at $12K–$25K ACV.</p><span class="t">21 weeks</span></article>
+      <article class="card"><span class="v">$500K+</span><span class="u">Pipeline</span><span class="who">Paperless Parts · Manufacturing</span><p class="d">50+ enterprise meetings.</p><span class="t">16 weeks</span></article>
+      <article class="card"><span class="v">$250K+</span><span class="u">ARR</span><span class="who">GetCrux.ai · Marketing analytics</span><p class="d">40+ meetings in the first 60 days, with accounts like HubSpot, Truist and Robinhood.</p><span class="t">6+ months</span></article>
+    </div>
+    <blockquote class="quote">“Without Chase, there is no way we (CEO and CPO) would be sitting here talking to you today.”<cite>$170M electrical contracting company</cite></blockquote>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 B2 Bookings LLC</span>
+  <span><a href="/privacy">Privacy policy</a> · <a href="/">b2bookings.com</a></span>
+</div></footer>
+</body>
+</html>

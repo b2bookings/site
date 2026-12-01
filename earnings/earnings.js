@@ -156,7 +156,7 @@ function renderChecks(all, next) {
   for (let k = last; k >= 0; k--) {
     const inCheck = all.filter(i => checkFor(i.date) === k), s = { total: net(all, k) };
     const status = payday(k) < todayLocal() || paidOn(k).length ? 'Paid' : k === next ? 'Next paycheck' : 'Building';
-    tb.appendChild(el('tr', { cls: 'check' + (k === next ? ' next' : '') }, [
+    tb.appendChild(el('tr', { cls: 'paycheck' + (k === next ? ' next' : '') }, [
       el('td', { colspan: '4' }, [el('span', { cls: 'tag', text: status }), el('span', { cls: 'who', text: ' ' + longDay(payday(k)) }), el('span', { cls: 'small', text: k === 0 ? ` · through ${short(periodEnd(0))}` : ` · ${short(addDays(periodEnd(k - 1), 1))} – ${short(periodEnd(k))}` })]),
       el('td', { cls: 'n money', text: cash(s.total) })]));
     const weeks = [...new Set(inCheck.map(i => weekStart(i.date)))].sort().reverse();

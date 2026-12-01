@@ -39,14 +39,14 @@
 <main class="wrap" id="report" hidden>
   <section class="hero">
     <div>
-      <span class="label">Your earnings</span>
-      <h1 id="hello">Here's what you've made</h1>
+      <span class="label" id="paydate">Your next paycheck</span>
+      <h1 id="hello">Your next paycheck</h1>
       <div class="total num" id="total" aria-live="polite">$0</div>
-      <p class="sub">Total earned so far</p>
+      <p class="sub" id="covers"></p>
       <div class="chips">
-        <span class="chip">Conversations <b class="num" id="chipQ"></b></span>
-        <span class="chip">Dial time <b class="num" id="chipH"></b></span>
-        <span class="chip">This week <b class="num" id="chipW"></b></span>
+        <span class="chip"><span id="chipBlabel">Building for next check</span> <b class="num" id="chipB"></b></span>
+        <span class="chip">Earned all time <b class="num" id="chipA"></b></span>
+        <span class="chip">Paid so far <b class="num" id="chipP"></b></span>
       </div>
       <div class="status"><span class="dot"></span><span id="updated">Loading…</span></div>
     </div>
@@ -58,9 +58,16 @@
   </section>
 
   <section class="cards">
-    <div class="card"><span class="label">Qualified conversations</span><span class="big num" id="cQ"></span><span class="how" id="cQhow"></span></div>
-    <div class="card"><span class="label">Dial time pay</span><span class="big num" id="cH"></span><span class="how" id="cHhow"></span></div>
-    <div class="card"><span class="label">This week</span><span class="big num" id="cW"></span><span class="how" id="cWhow"></span></div>
+    <div class="card"><span class="label">Conversations · all time</span><span class="big num" id="cQ"></span><span class="how" id="cQhow"></span></div>
+    <div class="card"><span class="label">Dial time · all time</span><span class="big num" id="cH"></span><span class="how" id="cHhow"></span></div>
+    <div class="card"><span class="label">Meetings held · all time</span><span class="big num" id="cM"></span><span class="how" id="cMhow"></span></div>
+  </section>
+
+  <section class="panel">
+    <h2>Paychecks, week by week</h2>
+    <p class="note">Paid every other Friday for the two weeks ending the Sunday before.</p>
+    <div class="schedule"><span class="label">Pay schedule</span><ul id="schedule"></ul></div>
+    <div class="scroll"><table id="checkTable"></table></div>
   </section>
 
   <section class="panel">
@@ -71,7 +78,7 @@
   </section>
 
   <section class="panel">
-    <h2 id="logTitle">Qualified conversations</h2>
+    <h2 id="logTitle">Conversations and meetings</h2>
     <div class="scroll"><table id="logTable"></table></div>
   </section>
 

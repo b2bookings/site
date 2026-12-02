@@ -93,3 +93,5 @@ tr.paycheck.next .tag{background:var(--cash);color:#fff}
 .schedule li b{display:block;font-weight:600}
 .schedule li.next{background:var(--cash);color:#fff}
 tr.adv td{color:var(--rule-gray)}
+.admin{display:flex;align-items:center;gap:16px}
+#repPick{font:inherit;font-size:var(--text-body-sm);font-weight:600;padding:6px 10px;border:1px solid var(--rule-40);border-radius:var(--radius-sm);background:var(--paper-deep);color:var(--ink)}

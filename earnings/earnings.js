@@ -1,7 +1,7 @@
 // Rep earnings portal: password login, then a cash stack of what the rep has earned.
 // Each rep has their own key file (earnings/keys/<id>.json) and their own encrypted data; the
 // password a rep types unlocks only their own key, so a rep never sees anyone else's numbers.
-import { b64, unb64, unlockKey, decryptData } from '/portal/crypto.js';
+import { b64, unb64, unlockKey, decryptData, openWithPassword } from '/portal/crypto.js';
 
 const REFRESH_MS = 5 * 60 * 1000;
 const STORE = 'b2-earnings';
@@ -41,11 +41,12 @@ async function loadData() {
   render();
 }
 function showGate(msg) {
-  $('#gate').hidden = false; $('#report').hidden = true; $('#signout').hidden = true;
+  $('#gate').hidden = false; $('#report').hidden = true; $('#signout').hidden = true; $('#repPick').hidden = true;
   $('#err').textContent = msg || ''; $('#pw').value = ''; $('#pw').focus();
 }
 async function showReport() {
   $('#gate').hidden = true; $('#report').hidden = false; $('#signout').hidden = false;
+  renderPicker();
   await loadData();
   clearInterval(timer);
   timer = setInterval(() => loadData().catch(() => { $('#updated').textContent += ' · could not check for updates'; }), REFRESH_MS);
@@ -63,6 +64,13 @@ $('#gateForm').addEventListener('submit', async e => {
       const keys = await fetchJson(`/earnings/keys/${id}.json`);
       try { session = { id, key: b64(await unlockKey(keys, pw)) }; break; } catch {}
     }
+    // The owner's password opens the admin vault: every rep's key, with a switcher between them.
+    if (!session) {
+      try {
+        const vault = await openWithPassword(await fetchJson('/earnings/keys/admin.json'), pw);
+        session = { id: vault.reps[0].id, key: vault.reps[0].key, admin: vault.reps };
+      } catch {}
+    }
     if (!session) { $('#err').textContent = 'That password did not work. Check it and try again.'; return; }
     store.set(session, $('#remember').checked);
     shownBills = 0;
@@ -71,6 +79,23 @@ $('#gateForm').addEventListener('submit', async e => {
   finally { btn.disabled = false; }
 });
 $('#signout').addEventListener('click', () => { store.clear(); session = null; D = null; clearInterval(timer); showGate(); });
+
+// Admin only: switch between reps' pay sheets.
+function renderPicker() {
+  const sel = $('#repPick');
+  if (!session.admin) { sel.hidden = true; return; }
+  sel.textContent = '';
+  session.admin.forEach(r => sel.appendChild(Object.assign(el('option', { value: r.id, text: r.name }), { selected: r.id === session.id })));
+  sel.hidden = false;
+}
+$('#repPick').addEventListener('change', async e => {
+  const r = session.admin.find(x => x.id === e.target.value); if (!r) return;
+  let remembered = false; try { remembered = !!localStorage.getItem(STORE); } catch {}
+  session = { ...session, id: r.id, key: r.key };
+  store.set(session, remembered);
+  shownBills = 0; $('#stack').textContent = ''; $('#stack').dataset.per = ''; $('#total').dataset.v = 0;
+  await loadData().catch(() => { $('#updated').textContent = 'Could not load this pay sheet.'; });
+});
 
 // ---- numbers
 const money = (n, cents) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
@@ -124,7 +149,7 @@ function render() {
   const tot = sum(all), check = { total: net(all, k) }, building = { total: net(all, k + 1) }, adv = sumPay(advances());
   const isToday = payday(k) === todayLocal();
   document.title = D.rep + ' · Earnings · B2 Bookings';
-  $('#hello').textContent = `${D.rep}, your next paycheck`;
+  $('#hello').textContent = session.admin ? `${D.rep}'s next paycheck` : `${D.rep}, your next paycheck`;
   $('#paydate').textContent = (isToday ? 'Payday today · ' : 'Arrives ') + longDay(payday(k));
   $('#covers').textContent = k === 0 ? `For everything you've earned through ${longDay(periodEnd(0))}${adv ? `, minus ${cash(adv)} already paid` : ''}` : `For ${short(addDays(periodEnd(k - 1), 1))} – ${short(periodEnd(k))}`;
   $('#updated').textContent = 'Updated ' + ago(D.updatedAt);

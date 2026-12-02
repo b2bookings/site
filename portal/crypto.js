@@ -77,3 +77,20 @@ export async function decryptData(pkcs8, envelope) {
   const pt = await subtle.decrypt({ name: 'AES-GCM', iv: unb64(envelope.iv) }, key, unb64(envelope.ct));
   return JSON.parse(dec.decode(pt));
 }
+
+// Seal any JSON value with a password (PBKDF2-SHA256 -> AES-GCM). Used for the earnings admin
+// vault, which holds each rep's private key so the owner can open every rep's pay sheet.
+export async function sealWithPassword(password, value) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await passwordKey(password, salt, ITERATIONS);
+  const ct = await subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(value)));
+  return { v: 1, kdf: { name: 'PBKDF2', hash: 'SHA-256', iterations: ITERATIONS, salt: b64(salt) }, iv: b64(iv), ct: b64(ct) };
+}
+
+// Open a sealed value. Throws if the password is wrong.
+export async function openWithPassword(sealed, password) {
+  const key = await passwordKey(password, unb64(sealed.kdf.salt), sealed.kdf.iterations);
+  const pt = await subtle.decrypt({ name: 'AES-GCM', iv: unb64(sealed.iv) }, key, unb64(sealed.ct));
+  return JSON.parse(dec.decode(pt));
+}

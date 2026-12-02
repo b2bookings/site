@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 600000,
+    "salt": "V8rV2hJSzgu4nrYTYhE7Tg=="
+  },
+  "iv": "Q+bmYHRJSbnhe7AU",
+  "ct": "dd5ORxp2zSnfiQ4HxXZtGQpvrhXQqw+cyfjXilR+lOjUieBLmuS85WpsBW2d8rzaFC+J36EXHxWSWRyrOHlHVB6YbwSWGwiJfWgjJmwv2R/Vh6jkkMRXLYiE/i/SLyLi8UMDKYGdda4inHpzbzy9gJSbQ1N3htfqywc2rgwAMEapGrNW7Woimq0hwLr0Y1HuWTihS8XvGcWmkeUw2ZYPfvy/SZmBr5+N/1nbe0og/qR7xaok7bKJmzhcWCFvVgmfpbRDz9Bc280ZrMLg7Od8GGtqBNHUBMJKviV0u3Lgf26bOU+sF9PB2DMmqpVPGJJ6uOsmYoaIFHDRff5M1lVwtNRX28Gma4/LCX6j89H50uwte+ik0LnMAuav/8NC6W3xy91HtwVnKnKnZxVrRnY4Ev8EVx2oZvisPy8TjIP2j78+0sO50tw/Q477sbNl+2Rt3xrkj4e8xkgr6a5hhWmxcNCh8HGtt27aQk3jircjsI/RMyaEGiv3X2s3HZ7Oy9Oqa7XSWDbA+dZcJ/Az3qrF+CAaz4cVvZjfimlD4aABGozshjXlDEv5t5mSnL2o/wYSymqFRKu7FPe7eCzLldIBDCkXTL5elKMuLWS95PM/2zpdKoDUUOM0Dwez9iTx6XuNBnFtFKut"
+}

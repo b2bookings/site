@@ -228,26 +228,42 @@ function renderStack(total) {
 
 const NS = 'http://www.w3.org/2000/svg';
 function s(tag, attrs, txt) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; return e; }
+// Earnings by day, stacked: dial-time pay (bottom) and qualified-conversation pay (top).
 function renderDial() {
   const host = $('#dialChart'); host.textContent = '';
-  const byDay = {};
-  D.sessions.forEach(x => { byDay[x.date] = byDay[x.date] || { min: 0, dials: 0, n: 0 }; byDay[x.date].min += x.minutes; byDay[x.date].dials += x.dials; byDay[x.date].n++; });
+  const t = D.terms, byDay = {};
+  const day = d => byDay[d] = byDay[d] || { min: 0, dials: 0, q: 0 };
+  D.sessions.forEach(x => { const r = day(x.date); r.min += x.minutes; r.dials += x.dials; });
+  D.qualified.forEach(c => day(c.time.slice(0, 10)).q++);
   const days = Object.keys(byDay).sort();
-  if (!days.length) { host.appendChild(el('div', { cls: 'empty', text: 'No dial time yet.' })); return; }
-  const W = Math.max(320, host.clientWidth || 900), H = 220, l = 40, r = 8, t0 = 22, b = 40;
-  const max = Math.max(1, ...days.map(d => byDay[d].min / 60));
+  if (!days.length) { host.appendChild(el('div', { cls: 'empty', text: 'Nothing earned yet.' })); return; }
+  days.forEach(d => { const r = byDay[d]; r.hPay = d >= t.hourlyFrom ? r.min / 60 * t.perHour : 0; r.qPay = r.q * t.perQualified; });
+  const W = Math.max(320, host.clientWidth || 900), H = 240, l = 48, r = 8, t0 = 22, b = 40;
+  const max = Math.max(30, ...days.map(d => byDay[d].hPay + byDay[d].qPay));
   const band = (W - l - r) / days.length, bw = Math.max(4, Math.min(34, band * 0.7));
   const y = v => t0 + (H - t0 - b) * (1 - v / max);
-  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Dial time by day' });
-  [0, max / 2, max].forEach(v => { svg.appendChild(s('line', { x1: l, x2: W - r, y1: y(v), y2: y(v), stroke: 'var(--rule-40)' })); svg.appendChild(s('text', { x: l - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--rule-gray)' }, v.toFixed(1) + 'h')); });
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Earnings by day from dial time and qualified conversations' });
+  [0, max / 2, max].forEach(v => { svg.appendChild(s('line', { x1: l, x2: W - r, y1: y(v), y2: y(v), stroke: 'var(--rule-40)' })); svg.appendChild(s('text', { x: l - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--rule-gray)' }, money(Math.round(v)))); });
   const tip = host.querySelector('.tip') || host.appendChild(Object.assign(el('div', { cls: 'tip' }), { hidden: true }));
   const every = Math.ceil(days.length / Math.max(1, Math.floor((W - l) / 56)));
   days.forEach((d, i) => {
-    const v = byDay[d].min / 60, x = l + i * band + (band - bw) / 2, paid = d >= D.terms.hourlyFrom;
-    const rect = s('rect', { x, y: y(v), width: bw, height: Math.max(1, y(0) - y(v)), rx: 2, fill: paid ? 'var(--cash)' : 'var(--rule-gray)', 'fill-opacity': paid ? 1 : 0.45 });
-    const show = () => { tip.textContent = `${dayLabel(d, { weekday: 'short', month: 'short', day: 'numeric' })}: ${hrs(byDay[d].min)} · ${byDay[d].dials} dials${paid ? ' · ' + money(v * D.terms.perHour, true) : ' · not paid'}`; tip.style.left = (x + bw / 2) / W * 100 + '%'; tip.style.top = (y(v) / H * host.clientHeight) + 'px'; tip.hidden = false; };
-    rect.addEventListener('mouseenter', show); rect.addEventListener('mouseleave', () => tip.hidden = true); rect.addEventListener('click', show);
-    svg.appendChild(rect);
+    const rd = byDay[d], x = l + i * band + (band - bw) / 2, top = rd.hPay + rd.qPay;
+    const g = s('g', { class: 'daybar' });
+    // Invisible full-height target so thin bars are still easy to hover or tap.
+    g.appendChild(s('rect', { x: l + i * band, y: t0, width: band, height: H - t0 - b, fill: 'transparent' }));
+    if (rd.hPay > 0) g.appendChild(s('rect', { x, y: y(rd.hPay), width: bw, height: Math.max(1, y(0) - y(rd.hPay)), fill: 'var(--cash)' }));
+    if (rd.qPay > 0) g.appendChild(s('rect', { x, y: y(top), width: bw, height: Math.max(1, y(rd.hPay) - y(top)), fill: 'var(--gold)' }));
+    if (top === 0 && rd.min > 0) g.appendChild(s('rect', { x, y: y(0) - 2, width: bw, height: 2, fill: 'var(--rule-gray)', 'fill-opacity': 0.5 }));
+    const show = () => {
+      const parts = [`${dayLabel(d, { weekday: 'short', month: 'short', day: 'numeric' })}: ${money(top, top % 1 !== 0)}`];
+      if (rd.min) parts.push(`dial ${hrs(rd.min)}${d >= t.hourlyFrom ? ' = ' + money(rd.hPay, true) : ' (not paid yet)'}`);
+      if (rd.q) parts.push(`${rd.q} conversation${rd.q === 1 ? '' : 's'} = ${money(rd.qPay)}`);
+      tip.textContent = parts.join(' · '); tip.hidden = false;
+      const cw = host.clientWidth, half = tip.offsetWidth / 2, cx = (x + bw / 2) / W * cw;
+      tip.style.left = Math.min(cw - half, Math.max(half, cx)) + 'px'; tip.style.top = (y(top) / H * host.clientHeight) + 'px';
+    };
+    g.addEventListener('mouseenter', show); g.addEventListener('mouseleave', () => tip.hidden = true); g.addEventListener('click', show);
+    svg.appendChild(g);
     if (i % every === 0) svg.appendChild(s('text', { x: x + bw / 2, y: H - b + 16, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--rule-gray)' }, dayLabel(d, { month: 'short', day: 'numeric' })));
   });
   host.appendChild(svg);

@@ -1,5 +1,5 @@
 /* Rep earnings portal. B2 Bookings tokens plus money green for the cash. */
-:root{--cash:#1F6B3A;--cash-deep:#174F2B;--bill:#7FB46A;--bill-lite:#B9D9A4;--bill-edge:#4E8A45;--strap:#ECEDE7}
+:root{--cash:#1F6B3A;--cash-deep:#174F2B;--bill:#7FB46A;--bill-lite:#B9D9A4;--bill-edge:#4E8A45;--strap:#ECEDE7;--gold:#C9962B}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:var(--text-body-sm);line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cash);outline-o
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .rel{position:relative}
 .chart{width:100%;display:block}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:var(--text-caption);padding:5px 8px;border-radius:3px;white-space:nowrap;transform:translate(-50%,-110%);z-index:2}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:var(--text-caption);padding:5px 8px;border-radius:3px;max-width:min(340px,100%);width:max-content;transform:translate(-50%,-110%);z-index:2}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:var(--text-caption)}
 th{text-align:left;font-weight:600;font-size:var(--text-micro);color:var(--rule-gray);text-transform:uppercase;letter-spacing:var(--tracking-label);padding:8px 10px;border-bottom:1px solid var(--ink);white-space:nowrap}

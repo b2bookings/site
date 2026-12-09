@@ -36,7 +36,7 @@ async function loadData() {
   const payEnv = await fetchEnvelope('.payments').catch(() => null);
   D = await decryptData(unb64(session.key), env);
   D.payments = payEnv ? await decryptData(unb64(session.key), payEnv) : [];
-  D.terms = { perHeldMeeting: 100, firstPayday: '2026-12-04', periodDays: 14, lagDays: 5, paydayMoves: { '2027-01-01': '2026-12-31' }, ...D.terms };
+  D.terms = { perHeldMeeting: 100, qualifiedRates: [{ from: '2026-12-08', rate: 40 }], firstPayday: '2026-12-04', periodDays: 14, lagDays: 5, paydayMoves: { '2027-01-01': '2026-12-31' }, ...D.terms };
   D.meetingsHeld = D.meetingsHeld || [];
   render();
 }
@@ -105,10 +105,14 @@ function todayLocal() { return new Intl.DateTimeFormat('en-CA', { timeZone: D.ti
 function dayLabel(ds, opts) { return new Date(ds + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', ...opts }); }
 function ago(iso) { const m = Math.round((Date.now() - new Date(iso)) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); return h < 48 ? h + ' hr ago' : Math.round(h / 24) + ' days ago'; }
 
+// Qualified-conversation rate on a given day: the latest qualifiedRates step on or before it, else perQualified.
+const qRate = ds => (D.terms.qualifiedRates || []).filter(r => r.from <= ds).reduce((v, r) => r.rate, D.terms.perQualified);
+const qNow = () => qRate(todayLocal());
+
 // Every earning as a dated line item. Dial time before terms.hourlyFrom is tracked but pays $0.
 function items() {
   const t = D.terms, out = [];
-  D.qualified.forEach(c => out.push({ date: c.time.slice(0, 10), kind: 'q', amount: t.perQualified }));
+  D.qualified.forEach(c => out.push({ date: c.time.slice(0, 10), kind: 'q', amount: qRate(c.time.slice(0, 10)) }));
   D.sessions.forEach(x => out.push({ date: x.date, kind: 'h', minutes: x.minutes, paid: x.date >= t.hourlyFrom, amount: x.date >= t.hourlyFrom ? x.minutes / 60 * t.perHour : 0 }));
   (D.meetingsHeld || []).forEach(m => out.push({ date: m.date, kind: 'm', amount: t.perHeldMeeting }));
   return out;
@@ -158,7 +162,7 @@ function render() {
   $('#chipP').textContent = cash(sumPay(D.payments));
   countUp($('#total'), check.total);
   renderStack(check.total);
-  $('#cQ').textContent = money(tot.qPay); $('#cQhow').textContent = `${tot.q} qualified conversation${tot.q === 1 ? '' : 's'} × ${money(t.perQualified)}`;
+  $('#cQ').textContent = money(tot.qPay); $('#cQhow').textContent = `${tot.q} qualified conversation${tot.q === 1 ? '' : 's'} × ${money(qNow())}${(t.qualifiedRates || []).length ? ` (${money(t.perQualified)} before ${short(t.qualifiedRates[t.qualifiedRates.length - 1].from)})` : ''}`;
   $('#cH').textContent = money(tot.hPay, true); $('#cHhow').textContent = `${hrs(tot.paidMin)} of dial time since ${short(t.hourlyFrom)} × ${money(t.perHour)}/h`;
   $('#cM').textContent = money(tot.mPay); $('#cMhow').textContent = `${tot.m} meeting${tot.m === 1 ? '' : 's'} held × ${money(t.perHeldMeeting)}`;
   $('#dialTotal').textContent = `${hrs(tot.allMin)} total · ${hrs(tot.paidMin)} paid`;
@@ -234,10 +238,10 @@ function renderDial() {
   const t = D.terms, byDay = {};
   const day = d => byDay[d] = byDay[d] || { min: 0, dials: 0, q: 0 };
   D.sessions.forEach(x => { const r = day(x.date); r.min += x.minutes; r.dials += x.dials; });
-  D.qualified.forEach(c => day(c.time.slice(0, 10)).q++);
+  D.qualified.forEach(c => { const r = day(c.time.slice(0, 10)); r.q++; r.qPay = (r.qPay || 0) + qRate(c.time.slice(0, 10)); });
   const days = Object.keys(byDay).sort();
   if (!days.length) { host.appendChild(el('div', { cls: 'empty', text: 'Nothing earned yet.' })); return; }
-  days.forEach(d => { const r = byDay[d]; r.hPay = d >= t.hourlyFrom ? r.min / 60 * t.perHour : 0; r.qPay = r.q * t.perQualified; });
+  days.forEach(d => { const r = byDay[d]; r.hPay = d >= t.hourlyFrom ? r.min / 60 * t.perHour : 0; r.qPay = r.qPay || 0; });
   const W = Math.max(320, host.clientWidth || 900), H = 240, l = 48, r = 8, t0 = 22, b = 40;
   const max = Math.max(30, ...days.map(d => byDay[d].hPay + byDay[d].qPay));
   const band = (W - l - r) / days.length, bw = Math.max(4, Math.min(34, band * 0.7));
@@ -271,20 +275,20 @@ function renderDial() {
 
 function renderLog() {
   const t = $('#logTable'); t.textContent = '';
-  const list = D.qualified.map(c => ({ ...c, amt: D.terms.perQualified }))
+  const list = D.qualified.map(c => ({ ...c, amt: qRate(c.time.slice(0, 10)) }))
     .concat((D.meetingsHeld || []).map(m => ({ time: m.date + 'T12:00', prospect: m.prospect, title: 'Meeting held', company: m.company, amt: D.terms.perHeldMeeting, held: true })))
     .sort((a, b) => b.time.localeCompare(a.time));
   $('#logTitle').textContent = `Conversations and meetings (${list.length})`;
   t.appendChild(el('thead', {}, [el('tr', {}, ['Date (ET)', 'Prospect', 'Company', 'Earned'].map((h, i) => el('th', { cls: i === 3 ? 'n' : '', text: h })))]));
   const tb = el('tbody');
-  if (!list.length) tb.appendChild(el('tr', {}, [el('td', { colspan: '4', cls: 'empty', text: 'No qualified conversations yet. The first one is worth ' + money(D.terms.perQualified) + '.' })]));
+  if (!list.length) tb.appendChild(el('tr', {}, [el('td', { colspan: '4', cls: 'empty', text: 'No qualified conversations yet. The first one is worth ' + money(qNow()) + '.' })]));
   list.forEach(c => {
     const d = new Date(c.time + ':00Z');
     const when = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + (c.held ? '' : ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }));
     tb.appendChild(el('tr', {}, [el('td', { cls: 'small', text: when }), el('td', {}, [el('div', { cls: 'who', text: c.prospect }), el('div', { cls: 'small', text: c.title || '' })]), el('td', { text: c.company }), el('td', { cls: 'n money', text: '+' + money(c.amt) })]));
   });
   t.appendChild(tb);
-  $('#terms').textContent = `How pay is counted: ${money(D.terms.perQualified)} for every qualified conversation (you delivered the full pitch and the prospect answered, yes or no). ${money(D.terms.perHeldMeeting)} for every meeting you booked that is held. ${money(D.terms.perHour)} per hour of dial time from ${dayLabel(D.terms.hourlyFrom, { month: 'long', day: 'numeric' })} on. Paychecks go out every other Friday and cover the two weeks ending the Sunday before. Dial time runs from the first call to the end of the last call in a session; a ${D.terms.sessionGapMinutes}+ minute break starts a new session. Times are Eastern. Numbers refresh every couple of hours during the business day.`;
+  $('#terms').textContent = `How pay is counted: ${money(qNow())} for every qualified conversation (you delivered the full pitch and the prospect answered, yes or no)${(D.terms.qualifiedRates || []).length ? `; ${money(D.terms.perQualified)} each for conversations before ${dayLabel(D.terms.qualifiedRates[D.terms.qualifiedRates.length - 1].from, { month: 'long', day: 'numeric' })}` : ''}. ${money(D.terms.perHeldMeeting)} for every meeting you booked that is held. ${money(D.terms.perHour)} per hour of dial time from ${dayLabel(D.terms.hourlyFrom, { month: 'long', day: 'numeric' })} on. Paychecks go out every other Friday and cover the two weeks ending the Sunday before. Dial time runs from the first call to the end of the last call in a session; a ${D.terms.sessionGapMinutes}+ minute break starts a new session. Times are Eastern. Numbers refresh every couple of hours during the business day.`;
 }
 
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => D && renderDial(), 150); });

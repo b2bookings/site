@@ -26,12 +26,12 @@ Refreshing data (what the scheduled routine does): `node tools/portal-encrypt.mj
 New client or new password: `PORTAL_PASSWORD='...' node tools/portal-keygen.mjs <client>/keys.json`, then re-encrypt the current data. Passwords can't be recovered from the repo, only replaced.
 
 ## Rep earnings portal
-`/earnings/` shows each contractor rep what they've earned: $30 per qualified conversation, plus $30 per hour of dial time from Nov 27, 2026. Each rep has their own password, key file (`earnings/keys/<id>.json`) and encrypted data; `earnings/reps.json` lists the ids only. The password a rep types is tried against each key, so it opens only their own numbers.
+`/earnings/` shows each contractor rep what they've earned: $40 per qualified conversation ($30 before Dec 8, 2026), plus $30 per hour of dial time from Nov 27, 2026. Each rep has their own password, key file (`earnings/keys/<id>.json`) and encrypted data; `earnings/reps.json` lists the ids only. The password a rep types is tried against each key, so it opens only their own numbers.
 
 - `tools/earnings-build.mjs` turns a rep's Nooks dialer calls plus the Hoplite portal data (qualified conversations) into the rep's earnings JSON. Dial sessions run from first call to the end of the last call; a 20+ minute gap starts a new one.
 - Admin: the owner's password opens `earnings/keys/admin.json`, a vault holding every rep's key (sealed with that password), and shows a switcher between reps. Rebuild it with `tools/earnings-admin-vault.mjs` after adding a rep or changing the admin password.
 - Live data is on the `portal-data` branch at `earnings/<id>.enc.json`; `earnings/data/` is the fallback copy from the last deploy.
-- Pay: $30 per qualified conversation, $30/h dial time from Nov 27, $100 per held meeting. Held meetings are marked in `earnings/held.json` (portal id, date and a hash of the company only; no names, since the repo is public).
+- Pay: $40 per qualified conversation from Dec 8 ($30 before; `--rate-qualified-new`/`--rate-qualified-from`), $30/h dial time from Nov 27, $100 per held meeting. Held meetings are marked in `earnings/held.json` (portal id, date and a hash of the company only; no names, since the repo is public).
 - Paychecks: every other Friday from Dec 4, 2026, each covering the two weeks ending the Sunday before; the first covers everything through Nov 29. The headline number is the next paycheck.
 - Payments already made through Gusto are encrypted per rep in `<id>.payments.enc.json` ([{date, amount}]); payments dated before the first payday come off the first check.
 - The "Website portals refresh" routine (created from Claude Code) rebuilds and pushes this, plus the Hoplite portal data, every two hours on weekdays.

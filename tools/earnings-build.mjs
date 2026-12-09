@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 
 const { values: a } = parseArgs({ options: {
   name: { type: 'string' }, id: { type: 'string' }, held: { type: 'string' }, calls: { type: 'string' }, hoplite: { type: 'string' }, out: { type: 'string' },
-  'rate-qualified': { type: 'string', default: '30' }, 'rate-hour': { type: 'string', default: '30' },
+  'rate-qualified': { type: 'string', default: '30' }, 'rate-qualified-new': { type: 'string', default: '40' }, 'rate-qualified-from': { type: 'string', default: '2026-12-08' }, 'rate-hour': { type: 'string', default: '30' },
   'hourly-from': { type: 'string', default: '2026-11-27' }, 'gap-min': { type: 'string', default: '20' },
   'rate-held': { type: 'string', default: '100' }, 'first-payday': { type: 'string', default: '2026-12-04' },
   'period-days': { type: 'string', default: '14' }, 'lag-days': { type: 'string', default: '5' },
@@ -76,7 +76,10 @@ const out = {
   updatedAt: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
   timezone: a.tz,
   terms: {
-    perQualified: Number(a['rate-qualified']), perHour: Number(a['rate-hour']), perHeldMeeting: Number(a['rate-held']),
+    perQualified: Number(a['rate-qualified']),
+    // Rate steps by conversation date (Eastern): each applies from its date on.
+    qualifiedRates: [{ from: a['rate-qualified-from'], rate: Number(a['rate-qualified-new']) }],
+    perHour: Number(a['rate-hour']), perHeldMeeting: Number(a['rate-held']),
     hourlyFrom: a['hourly-from'], sessionGapMinutes: Number(a['gap-min']),
     firstPayday: a['first-payday'], periodDays: Number(a['period-days']), lagDays: Number(a['lag-days']),
     // Holiday moves: scheduled payday -> actual deposit date. The pay period does not change.

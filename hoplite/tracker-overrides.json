@@ -1,0 +1,10 @@
+{
+  "note": "Tracker-only: these calls show as not qualified in the Hoplite portal but still count for rep pay.",
+  "notQualified": [
+    "f5747605-b7b2-4a21-ad55-6f9dff870131",
+    "237172b1-2ef1-42f7-897c-7f6f3259c4aa",
+    "01048e16-8279-4657-9c14-f1d228f1d46e",
+    "3438fb83-685c-4b37-8fa4-a6ea75fdc96c",
+    "fb6ec2e6-4012-4afa-a8ef-feef1e5e9ecd"
+  ]
+}
